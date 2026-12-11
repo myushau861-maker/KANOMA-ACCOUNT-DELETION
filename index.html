@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANOMA ISLAMIC MEDIA - Account Deletion</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f5f3;color:#222;margin:0;padding:20px;line-height:1.6}
+main{max-width:650px;margin:25px auto;background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #0001}
+h1{color:#087b50}
+input,textarea{width:100%;box-sizing:border-box;padding:13px;margin:7px 0 16px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{width:100%;padding:14px;background:#087b50;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold}
+section{border-top:1px solid #ddd;margin-top:28px;padding-top:18px}
+small{color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>KANOMA ISLAMIC MEDIA</h1>
+<h2>Request Account Deletion</h2>
+<p>Use this page to request deletion of your KANOMA ISLAMIC MEDIA account.</p>
+
+<form id="requestForm">
+<label>Username *</label>
+<input id="username" required placeholder="Enter your app username">
+
+<label>Contact email *</label>
+<input id="email" type="email" required placeholder="Your email address">
+
+<label>Phone number (optional)</label>
+<input id="phone" type="tel" placeholder="Your registered phone number">
+
+<label>Additional information (optional)</label>
+<textarea id="reason" rows="3"></textarea>
+
+<button type="submit">Submit Deletion Request</button>
+</form>
+
+<h3>What happens after your request?</h3>
+<p>Our support team will contact you to verify account ownership. After verification, we will process the account deletion.</p>
+
+<h3>Data deletion and retention</h3>
+<p>Personal account and profile information will be deleted after a verified request is processed. Some transaction, security or legal records may be retained where required by law.</p>
+
+<section>
+<h2>Neman Goge Asusunka</h2>
+<p>Idan kana son goge asusunka na KANOMA ISLAMIC MEDIA, cika wannan fom. Za mu tuntube ka domin tabbatar da cewa kai ne mamallakin asusun.</p>
+<p>Bayan tabbatarwa, za mu aiwatar da gogewar bayanan asusunka. Wasu bayanan da doka ta wajabta a adana za su iya ci gaba da kasancewa.</p>
+</section>
+
+<p>Support: <a href="mailto:Kanomaislamicmedia@gmail.com">Kanomaislamicmedia@gmail.com</a></p>
+<small>Submitting this form opens your email application. Your request is not completed until our team verifies and processes it.</small>
+</main>
+
+<script>
+document.getElementById("requestForm").addEventListener("submit",function(e){
+e.preventDefault();
+const username=document.getElementById("username").value.trim();
+const email=document.getElementById("email").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const reason=document.getElementById("reason").value.trim();
+const subject=encodeURIComponent("KANOMA ISLAMIC MEDIA - Account Deletion Request");
+const body=encodeURIComponent(
+"Account deletion request\n\nUsername: "+username+
+"\nContact email: "+email+
+"\nPhone: "+phone+
+"\nAdditional information: "+reason
+);
+window.location.href="mailto:Kanomaislamicmedia@gmail.com?subject="+subject+"&body="+body;
+});
+</script>
+</body>
+</html>
