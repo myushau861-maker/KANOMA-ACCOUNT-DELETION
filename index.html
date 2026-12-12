@@ -2,73 +2,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KANOMA ISLAMIC MEDIA - Account Deletion</title>
-<style>
-body{font-family:Arial,sans-serif;background:#f2f5f3;color:#222;margin:0;padding:20px;line-height:1.6}
-main{max-width:650px;margin:25px auto;background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #0001}
-h1{color:#087b50}
-input,textarea{width:100%;box-sizing:border-box;padding:13px;margin:7px 0 16px;border:1px solid #ccc;border-radius:7px;font-size:16px}
-button{width:100%;padding:14px;background:#087b50;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold}
-section{border-top:1px solid #ddd;margin-top:28px;padding-top:18px}
-small{color:#555}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KANOMA ISLAMIC MEDIA - Account Deletion</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 14px;
+      background: #f2f4f7;
+      color: #20242b;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 540px;
+      margin: 25px auto;
+      padding: 28px 22px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    h1 { font-size: 25px; line-height: 1.35; }
+    p { line-height: 1.65; }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 15px;
+      margin-top: 9px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 17px;
+      margin-top: 25px;
+      background: #087b55;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      font-size: 17px;
+      font-weight: bold;
+    }
+    button:disabled { opacity: .6; }
+    #message {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+    .notice {
+      background: #fff6df;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>KANOMA ISLAMIC MEDIA</h1>
-<h2>Request Account Deletion</h2>
-<p>Use this page to request deletion of your KANOMA ISLAMIC MEDIA account.</p>
+  <main class="container">
+    <h1>Request Account Deletion</h1>
 
-<form id="requestForm">
-<label>Username *</label>
-<input id="username" required placeholder="Enter your app username">
+    <p>
+      Use this page to permanently delete your
+      KANOMA ISLAMIC MEDIA account.
+    </p>
 
-<label>Contact email *</label>
-<input id="email" type="email" required placeholder="Your email address">
+    <div class="notice">
+      Account deletion is permanent. Your account access
+      and associated profile will be deleted. Certain
+      records may be retained where legally required.
+    </div>
 
-<label>Phone number (optional)</label>
-<input id="phone" type="tel" placeholder="Your registered phone number">
+    <form id="deleteForm">
+      <label for="username">Username</label>
+      <input id="username" type="text"
+        autocomplete="username" required>
 
-<label>Additional information (optional)</label>
-<textarea id="reason" rows="3"></textarea>
+      <label for="phone">Phone Number (Account Password)</label>
+      <input id="phone" type="password"
+        autocomplete="current-password"
+        required>
 
-<button type="submit">Submit Deletion Request</button>
-</form>
+      <p style="font-size:13px;color:#666">
+        Enter the same phone number you use as your
+        password when logging into the app.
+      </p>
 
-<h3>What happens after your request?</h3>
-<p>Our support team will contact you to verify account ownership. After verification, we will process the account deletion.</p>
+      <button id="submitButton" type="submit">
+        Delete My Account
+      </button>
+    </form>
 
-<h3>Data deletion and retention</h3>
-<p>Personal account and profile information will be deleted after a verified request is processed. Some transaction, security or legal records may be retained where required by law.</p>
+    <div id="message" role="status"></div>
 
-<section>
-<h2>Neman Goge Asusunka</h2>
-<p>Idan kana son goge asusunka na KANOMA ISLAMIC MEDIA, cika wannan fom. Za mu tuntube ka domin tabbatar da cewa kai ne mamallakin asusun.</p>
-<p>Bayan tabbatarwa, za mu aiwatar da gogewar bayanan asusunka. Wasu bayanan da doka ta wajabta a adana za su iya ci gaba da kasancewa.</p>
-</section>
+    <p style="font-size:13px;color:#666;margin-top:25px">
+      Need help? Contact:
+      Kanomaislamicmedia@gmail.com
+    </p>
+  </main>
 
-<p>Support: <a href="mailto:Kanomaislamicmedia@gmail.com">Kanomaislamicmedia@gmail.com</a></p>
-<small>Submitting this form opens your email application. Your request is not completed until our team verifies and processes it.</small>
-</main>
+  <script>
+    const SUPABASE_URL =
+      "https://sdvctztozxjyarzbflxt.supabase.co";
 
-<script>
-document.getElementById("requestForm").addEventListener("submit",function(e){
-e.preventDefault();
-const username=document.getElementById("username").value.trim();
-const email=document.getElementById("email").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const reason=document.getElementById("reason").value.trim();
-const subject=encodeURIComponent("KANOMA ISLAMIC MEDIA - Account Deletion Request");
-const body=encodeURIComponent(
-"Account deletion request\n\nUsername: "+username+
-"\nContact email: "+email+
-"\nPhone: "+phone+
-"\nAdditional information: "+reason
-);
-window.location.href="mailto:Kanomaislamicmedia@gmail.com?subject="+subject+"&body="+body;
-});
-</script>
+    const SUPABASE_KEY =
+      "sb_publishable_gWFwGjoYK3HwJI_yh3TEmA_BweEVMVo";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("deleteForm");
+    const button = document.getElementById("submitButton");
+    const message = document.getElementById("message");
+
+    function showMessage(text, success) {
+      message.style.display = "block";
+      message.style.background = success ? "#e4f6eb" : "#fde8e8";
+      message.style.color = success ? "#075c35" : "#9b1c1c";
+      message.textContent = text;
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username")
+        .value.trim().toLowerCase();
+
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!username || !phone) {
+        showMessage("Please enter your username and phone number.", false);
+        return;
+      }
+
+      const confirmed = confirm(
+        "Are you sure you want to permanently delete your account?"
+      );
+
+      if (!confirmed) return;
+
+      button.disabled = true;
+      button.textContent = "Processing...";
+      message.style.display = "none";
+
+      try {
+        const { data: loginData, error: loginError } =
+          await supabaseClient.auth.signInWithPassword({
+            email: username + "@kanomaislamicmedia.com",
+            password: phone
+          });
+
+        if (loginError || !loginData.user) {
+          throw new Error(
+            "Login verification failed. Check your username and phone number."
+          );
+        }
+
+        const { data, error } =
+          await supabaseClient.functions.invoke(
+            "kim-delete-account"
+          );
+
+        if (error) {
+          throw new Error(
+            error.message || "Account deletion could not be completed."
+          );
+        }
+
+        showMessage(
+          "Your account deletion request was processed. " +
+          "If you need assistance, contact our support email.",
+          true
+        );
+
+        form.reset();
+
+      } catch (error) {
+        showMessage(
+          error.message || "Something went wrong. Please contact support.",
+          false
+        );
+      } finally {
+        button.disabled = false;
+        button.textContent = "Delete My Account";
+      }
+    });
+  </script>
 </body>
 </html>
